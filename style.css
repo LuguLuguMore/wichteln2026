@@ -1,0 +1,239 @@
+:root {
+  --bg-top: #0f2419;
+  --bg-bottom: #183626;
+  --card-bg: rgba(255, 255, 255, 0.08);
+  --card-border: rgba(255, 255, 255, 0.16);
+  --text-main: #f8f6f0;
+  --text-muted: #c8d3cb;
+  --accent: #e5b84b;
+  --accent-hover: #f0c966;
+  --accent-text: #1b241d;
+  --danger: #ff7b7b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--text-main);
+  background: radial-gradient(circle at top, #1f4732 0%, var(--bg-top) 55%, #09160f 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  overflow-x: hidden;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.container {
+  width: 100%;
+  max-width: 420px;
+  position: relative;
+  z-index: 2;
+}
+
+.card {
+  background: var(--card-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--card-border);
+  border-radius: 24px;
+  padding: 2.25rem 1.75rem;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+  text-align: center;
+}
+
+.icon-header {
+  font-size: 3rem;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  margin: 0 0 1.5rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+input[type="text"] {
+  width: 100%;
+  padding: 0.95rem 1rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-align: center;
+  color: var(--text-main);
+  background: rgba(0, 0, 0, 0.28);
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  border-radius: 14px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input[type="text"]::placeholder {
+  letter-spacing: 0.05em;
+  font-size: 1rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+input[type="text"]:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(229, 184, 75, 0.25);
+}
+
+button[type="submit"] {
+  padding: 0.95rem 1.25rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--accent-text);
+  background: var(--accent);
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+button[type="submit"]:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+button[type="submit"]:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+button[type="submit"]:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.error {
+  margin: 1rem 0 0;
+  color: var(--danger);
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.result-box {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  animation: fadeInUp 0.35s ease-out;
+}
+
+.greeting {
+  margin: 0 0 0.35rem;
+  font-size: 1.15rem;
+}
+
+.label {
+  margin: 0 0 0.75rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.receiver-card {
+  background: rgba(229, 184, 75, 0.14);
+  border: 1px solid rgba(229, 184, 75, 0.45);
+  border-radius: 16px;
+  padding: 1.15rem 1rem;
+  margin-bottom: 0.9rem;
+}
+
+.receiver-name {
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: 0.02em;
+}
+
+.hint {
+  margin: 0 0 1rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.secondary-btn {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 10px;
+  padding: 0.5rem 1rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.secondary-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-main);
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Subtle falling snowflakes */
+.snowflakes {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.snowflake {
+  position: absolute;
+  top: -10%;
+  color: rgba(255, 255, 255, 0.22);
+  font-size: 1.25rem;
+  user-select: none;
+  animation: fall linear infinite;
+}
+
+.snowflake:nth-child(1) { left: 8%; animation-duration: 11s; animation-delay: 0s; }
+.snowflake:nth-child(2) { left: 22%; animation-duration: 14s; animation-delay: 2s; font-size: 0.9rem; }
+.snowflake:nth-child(3) { left: 37%; animation-duration: 10s; animation-delay: 4s; }
+.snowflake:nth-child(4) { left: 52%; animation-duration: 15s; animation-delay: 1s; font-size: 1.4rem; }
+.snowflake:nth-child(5) { left: 66%; animation-duration: 12s; animation-delay: 3s; }
+.snowflake:nth-child(6) { left: 78%; animation-duration: 13s; animation-delay: 5s; font-size: 0.85rem; }
+.snowflake:nth-child(7) { left: 88%; animation-duration: 11s; animation-delay: 2.5s; }
+.snowflake:nth-child(8) { left: 95%; animation-duration: 16s; animation-delay: 0.5s; }
+
+@keyframes fall {
+  0% { transform: translateY(0) rotate(0deg); }
+  100% { transform: translateY(115vh) rotate(360deg); }
+}

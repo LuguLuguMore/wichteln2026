@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wichteln 2026 🎄</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="snowflakes" aria-hidden="true">
+    <div class="snowflake">❄</div>
+    <div class="snowflake">❅</div>
+    <div class="snowflake">❆</div>
+    <div class="snowflake">❄</div>
+    <div class="snowflake">❅</div>
+    <div class="snowflake">❆</div>
+    <div class="snowflake">❄</div>
+    <div class="snowflake">❅</div>
+  </div>
+
+  <main class="container">
+    <div class="card">
+      <div class="icon-header" aria-hidden="true">🎁</div>
+      <h1>Familien-Wichteln</h1>
+      <p class="subtitle">Gib deinen persönlichen 6-stelligen Zahlencode ein, um zu erfahren, wen du beschenken darfst.</p>
+
+      <form id="code-form" autocomplete="off">
+        <label for="code-input" class="sr-only">Zahlencode</label>
+        <input
+          id="code-input"
+          type="text"
+          inputmode="numeric"
+          pattern="[0-9]*"
+          maxlength="6"
+          placeholder="z.B. 482910"
+          required
+          autofocus
+        />
+        <button type="submit" id="submit-btn">
+          <span class="btn-text">Auflösen</span>
+          <span class="btn-loader" hidden>⏳</span>
+        </button>
+      </form>
+
+      <p id="error-msg" class="error" role="alert" hidden></p>
+
+      <section id="result-box" class="result-box" hidden>
+        <p class="greeting">Hallo <strong id="giver-name"></strong>! ✨</p>
+        <p class="label">Du wichtelst für:</p>
+        <div class="receiver-card">
+          <span id="receiver-name" class="receiver-name"></span>
+        </div>
+        <p class="hint">🤫 Psst – behalte es für dich!</p>
+        <button type="button" id="reset-btn" class="secondary-btn">Ausblenden</button>
+      </section>
+    </div>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
