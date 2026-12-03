@@ -51,12 +51,51 @@
           <span id="receiver-name" class="receiver-name"></span>
         </div>
         <p class="hint">🤫 Psst – behalte es für dich!</p>
+
+        <p id="demo-banner" class="demo-banner" hidden>
+          ℹ️ Lokaler Demo-Modus: Wünsche werden nur in diesem Browser gespeichert. Für alle sichtbar machen: Firebase-URL in <code>config.js</code> eintragen.
+        </p>
+
+        <div class="wishes-section">
+          <div class="wishes-header">
+            <h2>🎁 Wünsche von <span id="receiver-wishes-name"></span></h2>
+            <button type="button" id="refresh-wishes-btn" class="icon-btn" title="Wünsche aktualisieren" aria-label="Wünsche aktualisieren">↻</button>
+          </div>
+          <p id="receiver-wishes-empty" class="wishes-empty" hidden>Noch keine Wünsche eingetragen.</p>
+          <ul id="receiver-wishes-list" class="wish-list"></ul>
+        </div>
+
+        <div class="wishes-section">
+          <div class="wishes-header">
+            <h2>📝 Deine Wünsche</h2>
+            <span id="wish-save-status" class="save-status" aria-live="polite"></span>
+          </div>
+          <p class="wishes-subhint">Nur dein Wichtel sieht diese Liste.</p>
+
+          <form id="wish-form" class="wish-add-form" autocomplete="off">
+            <label for="wish-input" class="sr-only">Neuer Wunsch</label>
+            <input
+              id="wish-input"
+              type="text"
+              maxlength="200"
+              placeholder="Neuer Wunsch oder Link..."
+              required
+            />
+            <button type="submit" id="wish-add-btn">+</button>
+          </form>
+
+          <p id="own-wishes-empty" class="wishes-empty" hidden>Du hast noch keine Wünsche eingetragen.</p>
+          <ul id="own-wishes-list" class="wish-list"></ul>
+          <p id="wish-error-msg" class="error" role="alert" hidden></p>
+        </div>
+
         <button type="button" id="reset-btn" class="secondary-btn">Ausblenden</button>
       </section>
     </div>
   </main>
 
   <script src="data.js"></script>
+  <script src="config.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

@@ -12,6 +12,8 @@ Die Datei `pairings.json` enthält die Paarungen **verschlüsselt** (AES-256-GCM
    - `index.html`
    - `style.css`
    - `app.js`
+   - `config.js`
+   - `data.js`
    - `pairings.json`
    - `.gitignore`
    - `README.md`
@@ -20,6 +22,26 @@ Die Datei `pairings.json` enthält die Paarungen **verschlüsselt** (AES-256-GCM
    - Wähle unter **Build and deployment** → **Source**: `Deploy from a branch`.
    - Wähle Branch `main` (Ordner `/ (root)`) und klicke auf **Save**.
 4. Nach ca. 1 Minute ist die Seite unter `https://<dein-benutzername>.github.io/<repo-name>/` erreichbar.
+
+## Wunschliste mit Firebase einrichten (kostenlos)
+
+Solange `config.js` leer ist, läuft die Wunschliste im lokalen Demo-Modus (`localStorage`). Damit alle Familienmitglieder ihre Wünsche gegenseitig sehen können, verbinde die App mit einer kostenlosen **Firebase Realtime Database**:
+
+1. Gehe auf [console.firebase.google.com](https://console.firebase.google.com/) und erstelle ein neues Projekt (z. B. `wichteln2026`).
+2. Öffne im Menü **Erstellen** → **Realtime Database** → **Datenbank erstellen** (Region z. B. `europe-west1`).
+3. Wähle zunächst **Im Testmodus starten** (oder setze unter **Regeln** folgende Regel, damit nur der Pfad `wishes` les- und schreibbar ist):
+   ```json
+   {
+     "rules": {
+       "wishes": {
+         ".read": true,
+         ".write": true
+       }
+     }
+   }
+   ```
+4. Kopiere die Datenbank-URL (z. B. `https://wichteln2026-default-rtdb.europe-west1.firebasedatabase.app`) und trage sie in `config.js` bei `firebaseDbUrl` ein.
+5. `config.js` auf GitHub pushen – fertig!
 
 ## Neue Auslosung starten
 Falls ihr nächstes Jahr neu auslosen wollt, führe einfach im Projektordner aus:
